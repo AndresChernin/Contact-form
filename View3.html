@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" >
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+    
+    
+    <link rel="stylesheet" href="styles-for-main-container-new.css">
+    <link rel="stylesheet" href="styles-for-query-type-container.css">
+    <link rel="stylesheet" href="styles-for-consent-component.css">
+    <link rel="stylesheet" href="styles-for-input-container.css"> 
+    <link rel="stylesheet" href="styles-for-success-component.css"> 
+  <link rel="stylesheet" href="./assets/images/icon-checkbox-check.svg">
+   <link href=
+    "https://fonts.googleapis.com/css2?family=Karla:wght@200;300;400;500;700&display=swap" 
+    rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    
+  </head>
+  <body>
+    
+    <div id="root"></div>
+    
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    
+    
+<script src="QueryTypeComponent.jsx" type="text/babel"></script>
+<script src="ConsentComponent.jsx" type="text/babel"></script>
+<script src="SuccessComponent.jsx" type="text/babel"></script>
+<script src="InputComponent.jsx" type="text/babel"></script>
+<script src="MessageComponent.jsx" type="text/babel"></script>
+<script src="InputComponent2.jsx" type="text/babel"></script>
+<script src="NameSection.jsx" type="text/babel"></script>
+<script src="InputValidator.js" type="text/babel"></script>
+<script src="data.js" type="text/babel"></script>     
+    <script type="text/babel">
+      
+
+
+       function App()
+       {
+        const[showSuccess, setSuccess]=React.useState(false);
+
+        /*const [changingAllowed, setChangingAllowed] = React.useState({
+                    firstName: true,
+                    secondName: true,
+                    email: true,
+                    queryType: true,
+                    message: true,
+                    consent:true
+        });
+        const changingAllAllowed={
+                    firstName: true,
+                    secondName: true,
+                    email: true,
+                    queryType: true,
+                    message: true,
+                    consent:true
+        };*/
+
+        const [formData, setFormData] = React.useState({
+                    firstName: "",
+                    secondName: "",
+                    email: "",
+                    queryType: "",
+                    message: "",
+                    consent:false
+        });
+
+        const [errors, setErrors]=React.useState({firstName: "",
+                    secondName: "",
+                    email: "",
+                    queryType: "",
+                    message: "",
+                    consent:""});
+        const emptyErrors={firstName: "",
+                    secondName: "",
+                    email: "",
+                    queryType: "",
+                    message: "",
+                    consent:""};
+        const emptyData={firstName: "",
+                    secondName: "",
+                    email: "",
+                    queryType: "",
+                    message: "",
+                    consent:false};
+  function handleChange(event) {
+      const { name, value, type, checked } = event.target;
+
+      setFormData(prevData => ({
+                  ...prevData,[name]: type === "checkbox" ? checked : value}));
+      const newError=myController.validateLive(name,value);
+      const newErrors={...errors,[name]:newError};
+      setErrors(newErrors);
+   }
+   function handleChange2(event) {
+       const { name, value, type, checked } = event.target;
+
+    const newError = myController.validateLive(name, value);
+
+    setErrors(prev => ({
+        ...prev,
+        [name]: newError
+    }));
+
+    // Bei Textfeldern: ungültige Eingabe nicht übernehmen
+    if (type !== "checkbox" && newError !== "") {
+        return;
+    }
+setFormData(prevData => ({
+        ...prevData,
+        [name]: type === "checkbox" ? checked : value
+    }));
+    
+   }
+   function handleChange3(event) {
+      const { name, value, type, checked } = event.target;
+     /* console.log(`name: ${JSON.stringify(name)}`);
+      console.log(`value: ${JSON.stringify(value)}`);
+      console.log(`formData[name]: ${JSON.stringify(formData[name])}`);
+      console.log(`errors[name]: ${JSON.stringify(errors[name])}`);*/
+      if(errors[name]!="" &&errors[name]!="This field is required"
+      && errors[name]!='"@" is required' && errors[name]!='"." is required'
+      && errors[name]!='"." as the last symbol is not allowed' 
+      && value.length>formData[name].length &&name!="queryType"){
+        return;
+      }
+      setFormData(prevData => ({
+                  ...prevData,[name]: type === "checkbox" ? checked : value}));
+      const newError=myController.validateLive2(name,value);
+      const newErrors={...errors,[name]:newError};
+      setErrors(newErrors);
+   }
+   function handleChange4(event) {
+      const { name, value, type, checked } = event.target;
+     /* console.log(`name: ${JSON.stringify(name)}`);
+      console.log(`value: ${JSON.stringify(value)}`);
+      console.log(`formData[name]: ${JSON.stringify(formData[name])}`);
+      console.log(`errors[name]: ${JSON.stringify(errors[name])}`);*/
+      if(!changingAllowed[name]){
+        return;
+      }
+      setFormData(prevData => ({
+                  ...prevData,[name]: type === "checkbox" ? checked : value}));
+      const newError=myController.validateLive2(name,value);
+      if(newError!=""){
+        const newChangingAllowed={...changingAllowed,[name]:false};
+        setChangingAllowed(newChangingAllowed);
+      }
+      const newErrors={...errors,[name]:newError};
+      setErrors(newErrors);
+   }
+   function handleChange5(event) {
+    const { name, value, type, checked } = event.target;
+
+    const oldValue = formData[name];
+
+    // Wenn bereits ein Fehler existiert,
+    // darf bei Textfeldern nur gelöscht werden.
+    if (
+        type !== "checkbox" &&
+        errors[name] !== "" &&
+        value.length > oldValue.length
+    ) {
+        return;
+    }
+
+    setFormData(prevData => ({
+        ...prevData,
+        [name]: type === "checkbox" ? checked : value
+    }));
+
+    const newError = myController.validateLive2(name, value);
+
+    setErrors(prevErrors => ({
+        ...prevErrors,
+        [name]: newError
+    }));
+}
+   function resetFunction(){
+        setFormData(emptyData);
+        setErrors(emptyErrors);
+        setSuccess(false);
+        
+   }
+   function submitFunction(){
+    
+    if(!noErrors(errors)){
+      return;
+    }
+      
+    myController.setFormData(formData);
+    myController.validateSubmitClick();
+    var newErrors=myController.getErrors();
+    console.log(`newErrors: ${JSON.stringify(newErrors)}`);
+    if(noErrors(newErrors)){
+      setSuccess(true);
+    }
+    setErrors(newErrors);
+   }
+   function noErrors(errors){
+    return Object.values(errors).every(error=>error==="");
+   }
+   const controllerRef = React.useRef(null);
+        if (controllerRef.current === null) {
+            controllerRef.current = new InputValidator(formData);
+            
+        }
+
+        const myController = controllerRef.current;
+        
+     return(
+          <main className={"main-container"} >
+          <SuccessComponent 
+          succesImg="./assets/images/icon-success-check.svg"
+          showPart={showSuccess} />
+          <div className="main-container-inner-part">
+
+          <h1>Contact Us</h1>
+          <NameSection formData={formData}
+                       inputFunction={handleChange5}
+                       firstNameError={errors.firstName}
+                       secondNameError={errors.secondName}/>
+          <InputComponent labelText="Email Address"
+          name="email"          
+          value={formData.email} 
+          inputFunction={handleChange5}
+          errorMessage={errors.email}/> 
+          <QueryTypeComponent
+           labelText="Query Type" 
+           value={formData.queryType}
+           inputFunction={handleChange5}
+           errorMessage={errors.queryType}/>
+          <MessageComponent
+               labelText="Message"
+               name="message"
+               value={formData.message}
+               inputFunction={handleChange5}
+               errorMessage={errors.message}
+          />
+          <ConsentComponent
+    value={formData.consent}
+    inputFunction={handleChange5}
+    errorMessage={errors.consent}
+/>
+    <div className="buttons-part">
+
+          <button type="submit"
+          onClick={()=>submitFunction()}
+          >
+            <p className="white-text">Submit</p>
+          </button>
+          <button type="button"
+           onClick={()=>resetFunction()}>
+            <p className="white-text">Reset</p>
+          </button>
+    </div>
+           </div>
+          </main>
+         )      
+         
+       }
+      const container = document.querySelector('#root');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

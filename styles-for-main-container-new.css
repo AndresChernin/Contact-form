@@ -1,0 +1,137 @@
+:root{
+    /*-----------colors ----------------*/
+    --error-color:hsl(0, 66%, 54%);
+    --body-bg-color:hsl(148, 38%, 91%); 
+    --dark-text-color:hsl(187, 24%, 22%);
+    --succes-bg-color:hsl(187, 24%, 22%);
+    --hell-text-color:hsl(189, 11%, 54%);
+    --almost-white-text:hsl(148, 38%, 91%);
+    --green-color:hsl(169, 82%, 27%); 
+    --hell-green:#11b294; 
+    --dark-green: hsl(169, 83%, 12%);
+    --almost-white-green: #d1f7f0;
+    /*-----------------padding-----------*/
+    --inner-container-padding:2rem;
+}
+html{
+    min-height: 100vh;
+    
+}
+body{
+    margin:0;
+    padding:0;
+    min-height: 100vh;
+    background-color: var(--body-bg-color);  
+    
+    height:auto;
+    
+    
+    display:flex;
+    flex-direction: column;
+    
+    justify-content: center;
+    gap:5rem;
+    font-family: "Karla", sans-serif;
+    padding-top:5rem;  
+}
+
+h1,p{
+    padding:0;
+    margin:0;
+    
+}
+fieldset{
+    padding:0;
+    margin:0;
+    border:none;
+}
+
+h1{
+    color:var(--dark-text-color);
+    font-weight: 700;
+    font-size: 40px;
+    margin-bottom: 1rem;
+}
+label, legend{
+    font-size: 22px;
+    font-weight: 700;
+    color:var(--hell-text-color);
+}
+legend{
+    margin-bottom: 0.5rem;
+}
+
+
+li{
+    color:var(--hell-blue-text);
+}
+button{
+    flex:1;
+    background-color: var(--green-color);
+    border-radius: 5px;
+    padding-top:1rem;
+    padding-bottom: 1rem;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    border:none;
+    cursor:pointer;
+}
+button:hover{
+    background-color: var(--dark-green);
+}
+button:hover p{
+   color:white;
+}
+.buttons-part{
+    width:100%;
+    display:flex;
+    flex-direction: column;
+    gap:1rem;
+}
+#root{
+    min-height:100vh;
+    
+    margin:0;
+    padding:0;
+    width:100%;
+    display:flex;
+    justify-content: center;
+    
+    
+    
+}
+.main-container{
+    width:100%;
+    
+    
+    box-sizing: border-box;
+    
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+   
+}
+.main-container-inner-part{
+    width:min(80%,650px);
+    background-color: white;
+    padding: var(--inner-container-padding);
+    box-sizing: border-box;
+    border-radius: 10px;
+    display:flex;
+    flex-direction: column;
+    gap:1rem;
+}
+.white-text{
+  font-size: 22px;
+  font-weight: 700;
+  color:var(--almost-white-text);  
+  letter-spacing: 3px;    
+}
+
+@media(min-width:1000px){
+    .buttons-part{
+        flex-direction: row;
+    }
+}
